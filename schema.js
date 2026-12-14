@@ -240,9 +240,9 @@ const SCHEMA = {
         hint: 'Current density outputs: magnitude, then all three components',
         dimLabels: ['$|J|$','$\\vec{J}$'] },
       { key: 'dump_Pe', label: 'dump_Pe', type: 'bool', dim: 0, default: false, requires: { section: 'fluid_electrons', key: 'closure', value: 'evolved' },
-        hint: 'Electron pressure dump ($P_e$); evolved closure only' },
+        hint: 'Electron pressure dump ($P_e$) at the $\\mathcal{G}_1$ grid points, each the mean of the surrounding $\\mathcal{G}_2$ values; evolved closure only' },
       { key: 'dump_Te', label: 'dump_Te', type: 'bool', dim: 0, default: false, requires: { section: 'fluid_electrons', key: 'closure', value: 'evolved' },
-        hint: 'Electron temperature dump ($T_e = P_e/n_e$); evolved closure only' },
+        hint: 'Electron temperature dump ($T_e$): the dumped $P_e$ divided by $n_e$ at the $\\mathcal{G}_1$ grid points; evolved closure only' },
     ]
   },
 
