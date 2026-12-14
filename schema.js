@@ -255,7 +255,7 @@ const SCHEMA = {
       { key: 'smooth_external_fields', label: 'smooth_external_fields', type: 'bool', dim: 0, default: false, hint: 'Apply one binomial smoothing pass to imposed $E$ and $B$ during initialization' },
       { key: 'smooth_fields', label: 'smooth_fields', type: 'bool', dim: 0, default: false, hint: 'Smooth self-consistent $E$ and $B$ during the field solve; imposed fields are preserved' },
       { key: 'moment_filter_passes', label: 'moment_filter_passes', type: 'int', dim: 0, default: 0, hint: 'Binomial filter passes for deposited density/current and the self-consistent fields used to push particles; 0 disables filtering' },
-      { key: 'E_max_iter', label: 'E_max_iter', type: 'int', dim: 0, default: 4, hint: 'Maximum iterations in each electric-field solve during a time step; must be at least 1' },
+      { key: 'E_max_iter', label: 'E_max_iter', type: 'int', dim: 0, default: 4, hint: 'Maximum iterations in each electric-field solve during a time step; must be at least 1. The $E^{n+1/2}$ solve stops only after 3, 7, 11, ... passes ($l$ mod 4 = 3)' },
       { key: 'E_rtol', label: 'E_rtol', type: 'real', dim: 0, default: 0.001, hint: 'Electric-field solver tolerance: the sub-iterations stop when $\\max|\\Delta E| \\leq E_{\\mathrm{atol}} + E_{\\mathrm{rtol}}\\max|E|$' },
       { key: 'E_atol', label: 'E_atol', type: 'real', dim: 0, default: 0, hint: 'Absolute part of the electric-field solver tolerance (0 = relative only)' },
     ]
