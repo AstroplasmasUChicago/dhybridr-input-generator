@@ -486,6 +486,11 @@ const INPUT_NAMES = {
       "old": []
     },
     {
+      "section": "algorithm",
+      "name": "random_seed",
+      "old": []
+    },
+    {
       "section": "loadbalance",
       "name": "enabled",
       "old": [

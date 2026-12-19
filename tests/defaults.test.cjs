@@ -30,6 +30,14 @@ const forcing = c.parseInputFile(generated).ext_force;
 assert.equal(forcing.k_min, state.ext_force.k_min);
 assert.equal(forcing.k_max, state.ext_force.k_max);
 assert.match(generated, /E_atol=0\./);
+// random_seed defaults to 0, round-trips, and is refused below 0.
+assert.equal(field('algorithm', 'random_seed').default, 0);
+assert.match(generated, /\trandom_seed=0,/);
+state.algorithm.random_seed = 3;
+assert.equal(c.parseInputFile(output()).algorithm.random_seed, 3);
+state.algorithm.random_seed = -1;
+assert.throws(output, /random_seed must be at least 0/);
+state.algorithm.random_seed = 0;
 
 // Injector omissions follow later species edits; explicit zero remains a cold override.
 const injector = state.plasma_injector[0][0];
