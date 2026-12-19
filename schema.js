@@ -258,6 +258,7 @@ const SCHEMA = {
       { key: 'E_max_iter', label: 'E_max_iter', type: 'int', dim: 0, default: 4, hint: 'Maximum iterations in each electric-field solve during a time step; must be at least 1. The $E^{n+1/2}$ solve stops only after 3, 7, 11, ... passes ($l$ mod 4 = 3)' },
       { key: 'E_rtol', label: 'E_rtol', type: 'real', dim: 0, default: 0.001, hint: 'Electric-field solver tolerance: the sub-iterations stop when $\\max|\\Delta E| \\leq E_{\\mathrm{atol}} + E_{\\mathrm{rtol}}\\max|E|$' },
       { key: 'E_atol', label: 'E_atol', type: 'real', dim: 0, default: 0, hint: 'Absolute part of the electric-field solver tolerance (0 = relative only)' },
+      { key: 'random_seed', label: 'random_seed', type: 'int', dim: 0, default: 0, min: 0, hint: 'Realization of all random draws (particle loading and injection, B_noise_rms seeds, TURB drive): rank r seeds its particles with r + 10000 + random_seed*2^32, so different values share no seed; 0 = the default seeds; a restart loads the saved random states instead' },
     ]
   },
 
